@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How to make an iCustomer Short with Claude</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:JB;src:url(fonts/JetBrainsMono-Regular.ttf) format('truetype');font-weight:400}
+@font-face{font-family:JB;src:url(fonts/JetBrainsMono-Bold.ttf) format('truetype');font-weight:700}
+@page{size:1240px 1755px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#F6F2E9;--card:#FBF9F4;--line:#E2DACB;--ink:#141414;--ink2:#4A4740;--ink3:#6B665C;--blue:#2966BC;
+ --c0:#5B4BBE;--b0:#EEEAFB;--c1:#2966BC;--b1:#E4EDFA;--c2:#A2521D;--b2:#FBEBDF;--c3:#1D7449;--b3:#E0F2E8;--c4:#806008;--b4:#FAF1D6;--c5:#6A3DAE;--b5:#EFE6F9;--c6:#A2354F;--b6:#F9E5EA}
+html,body{background:var(--paper);color:var(--ink);font-family:Inter,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit}
+.page{width:1240px;height:1755px;padding:40px 44px 0;position:relative;page-break-after:always;overflow:hidden;background:var(--paper)}
+.page:last-child{page-break-after:auto}
+.top{text-align:right;font:700 12px/1.5 JB;letter-spacing:.08em;color:var(--ink2);text-transform:uppercase}
+.foot{position:absolute;left:44px;right:44px;bottom:30px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font:700 12px JB;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.foot a{text-decoration:none}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 32px;margin-top:22px}
+.sheet + .sheet{margin-top:18px}
+h1{font-size:62px;line-height:1.02;letter-spacing:-.035em;font-weight:700;margin-top:26px}
+h2{font-size:38px;letter-spacing:-.03em;font-weight:700;display:flex;align-items:center;gap:14px;line-height:1.1}
+h2 .n{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-size:21px;display:inline-flex;align-items:center;justify-content:center;flex:none;letter-spacing:0}
+h2 .ic{margin-left:auto}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:22px 0 12px}
+.lead{font-size:18px;font-weight:650;margin-top:12px;line-height:1.35}
+p,li{font-size:14.5px;line-height:1.55;color:var(--ink2)}
+p + p{margin-top:8px}
+b,strong{color:var(--ink);font-weight:650}
+.intro{font-size:17px;line-height:1.5;color:var(--ink2);max-width:700px;margin-top:16px}
+.rule{height:4px;width:420px;border-radius:2px;margin:20px 0 22px;background:linear-gradient(90deg,var(--c0),var(--c1),var(--c3),var(--c4),var(--c2),var(--c6))}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.g7{grid-template-columns:repeat(7,1fr)}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+h3.bh{font-size:15px;font-weight:700;margin:0 0 5px;color:var(--ink);letter-spacing:0}
+.box p{font-size:13.5px;line-height:1.5}
+.toc a{display:block;text-decoration:none;border-radius:10px;border:1.5px solid;padding:14px 10px 12px;text-align:center;min-height:118px}
+.toc .t{font-size:13.5px;font-weight:700;margin-top:8px}
+.toc .s{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.35}
+.k0{background:var(--b0);border-color:#CFC6F2!important}.k1{background:var(--b1);border-color:#BFD3F1!important}.k2{background:var(--b2);border-color:#F1CDB4!important}.k3{background:var(--b3);border-color:#B9E0CB!important}.k4{background:var(--b4);border-color:#EED9A0!important}.k5{background:var(--b5);border-color:#D6C3EF!important}.k6{background:var(--b6);border-color:#EFC1CD!important}
+.call{border-radius:10px;padding:14px 18px;border-left:4px solid}
+.call .lab{font:700 12px JB;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.call p{color:var(--ink);font-weight:600;font-size:15px;line-height:1.45}
+.call.c0{background:var(--b0);border-color:var(--c0)}.call.c1{background:var(--b1);border-color:var(--c1)}.call.c2{background:var(--b2);border-color:var(--c2)}.call.c3{background:var(--b3);border-color:var(--c3)}.call.c4{background:var(--b4);border-color:var(--c4)}.call.c5{background:var(--b5);border-color:var(--c5)}.call.c6{background:var(--b6);border-color:var(--c6)}
+.call.c0 .lab{color:var(--c0)}.call.c1 .lab{color:var(--c1)}.call.c2 .lab{color:var(--c2)}.call.c3 .lab{color:var(--c3)}.call.c4 .lab{color:var(--c4)}.call.c5 .lab{color:var(--c5)}.call.c6 .lab{color:var(--c6)}
+.code{background:#151515;color:#F1EFEA;border-radius:8px;padding:11px 14px;font:13px/1.55 JB;white-space:pre-wrap;word-break:break-word}
+.code .c{color:#8C887F}
+.prompt{background:#fff;border:1.5px solid #CFC6F2;border-left:4px solid var(--c1);border-radius:10px;padding:16px 20px;font:13.5px/1.6 JB;white-space:pre-wrap;color:var(--ink)}
+.prompt .lab{font:700 12px JB;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:8px}
+.prompt .f{background:var(--b4);border-radius:3px;padding:0 3px}
+.opt{display:inline-block;font:700 12px JB;letter-spacing:.05em;padding:3px 8px;border-radius:5px;margin-bottom:8px;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line)}
+th{background:var(--ink);color:#fff;text-align:left;font-weight:600;padding:9px 12px;font-size:12.5px}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink2);line-height:1.45}
+td b{color:var(--ink)}
+td code,.box code,p code,li code{font:12.5px JB;background:#F0ECE3;padding:1px 5px;border-radius:4px;color:var(--ink)}
+.chk{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink3);border-radius:3px;vertical-align:-2px}
+.steps{display:flex;align-items:stretch;gap:10px}
+.steps .box{flex:1}
+.steps .ar{align-self:center;color:var(--ink3);font-size:18px}
+.box .no{font:700 12px JB;color:var(--ink3);margin-bottom:4px;display:block}
+.dark{background:var(--ink);color:#fff;border-radius:10px;padding:14px 18px;font-size:14px;font-weight:500;line-height:1.5}
+.dark b{color:#fff}
+.frame{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0B0C10}
+.frame img{display:block;width:100%}
+.cap{font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.4}
+.cap b{color:var(--ink)}
+.ex{background:var(--b1);border:1px solid #BFD3F1;border-radius:12px;padding:14px}
+.ex .lab{font:700 12px JB;letter-spacing:.06em;text-transform:uppercase;color:var(--c1);margin-bottom:10px;display:block}
+.pill{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;margin:0 6px 6px 0;color:var(--ink2)}
+.tl{display:flex;height:66px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.tl div{display:flex;flex-direction:column;justify-content:center;padding:0 10px;font-size:12.5px;font-weight:700;color:var(--ink);border-right:1px solid rgba(0,0,0,.08);line-height:1.35}
+.tl div span{font:500 12px JB;color:var(--ink2);margin-top:3px}
+.ticks{display:flex;justify-content:space-between;font:500 12px JB;color:var(--ink3);margin-top:6px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chain span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13px;font-weight:600}
+.chain i{color:var(--ink3);font-style:normal}
+.pass{font:700 11px JB;color:var(--c3);background:var(--b3);border-radius:4px;padding:2px 6px}
+ul.tight{padding-left:18px}ul.tight li{margin:3px 0}
+.safe{position:relative;width:100%;aspect-ratio:9/16;background:#14161C;border-radius:10px;overflow:hidden}
+.safe .g{position:absolute;left:8.33%;top:11.46%;width:83.33%;height:63.54%;border:2.5px solid #2FBF6A;border-radius:3px}
+.safe .r{position:absolute;left:81.5%;top:52.08%;right:0;bottom:0;border:2.5px solid #E5484D;background:rgba(229,72,77,.12)}
+.safe .lbl{position:absolute;font:700 12px JB;color:#fff;letter-spacing:.04em}
+.sw{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);margin:6px 0}
+.sw i{width:30px;height:30px;border-radius:7px;flex:none;border:1px solid rgba(0,0,0,.1)}
+.sw code{font:12px JB;color:var(--ink)}
+</style></head><body>
+
+<!-- ───────────── SHEET 1 ───────────── -->
+<section class="page" id="p1">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <h1>Make a 20-second<br>iCustomer Short with Claude</h1>
+  <p class="intro">The exact workflow behind <b>“Not every visitor is human”</b> and <b>“Your budget trains their model”</b>, turned into steps anyone on the team can repeat. You paste a brief, approve a storyboard, and get a finished vertical video with voice, music, subtitles and the official outro. Tap any box to jump to it.</p>
+  <div class="rule"></div>
+  <div class="grid g7 toc">
+    <a href="#p2" class="k0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B6CD9" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><div class="t">0 Set up</div><div class="s">Install the skill once</div></a>
+    <a href="#p3" class="k1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2966BC" stroke-width="1.8"><path d="M5 4h10l4 4v12H5z"/><path d="M8 11h8M8 15h6"/></svg><div class="t">1 The brief</div><div class="s">What you paste in</div></a>
+    <a href="#p4" class="k2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D27A3F" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><div class="t">2 The shape</div><div class="s">Every Short, one arc</div></a>
+    <a href="#p5" class="k3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F9A6A" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><div class="t">3 Voice first</div><div class="s">Words set the timing</div></a>
+    <a href="#p6" class="k4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B98A12" stroke-width="1.8"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg><div class="t">4 Storyboard</div><div class="s">Approve before production</div></a>
+    <a href="#p7" class="k5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8456C9" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><div class="t">5 Produce</div><div class="s">One build, seven checks</div></a>
+    <a href="#p8" class="k6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9506C" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg><div class="t">6 Deliver</div><div class="s">Files, fixes, next one</div></a>
+  </div>
+
+  <div class="sheet">
+    <div class="grid" style="grid-template-columns:1.05fr 1fr;gap:28px">
+      <div>
+        <h2 style="font-size:32px">Why a skill, and why code</h2>
+        <p style="margin-top:14px">Ask an AI for “a promo video” and you get stock footage, a random voice and text that sits under YouTube’s buttons. Every Short comes out different, so a series never looks like a campaign.</p>
+        <p>This workflow draws every frame in code, in one house style, from one timeline. Picture, voice, music and subtitles all read the same numbers, so they stay in sync. The skill holds the brand rules, so nobody has to remember them.</p>
+        <div class="grid" style="margin-top:16px;gap:10px">
+          <div class="box"><p><b>1. A brief you already have.</b> Hook, visual idea, voice script.</p></div>
+          <div class="box"><p><b>2. A storyboard you approve.</b> Real frames, not sketches, before anything is final.</p></div>
+          <div class="box"><p><b>3. A video that passes the spec.</b> Safe zone, −14 LUFS, exactly 600 frames, checked by script.</p></div>
+        </div>
+      </div>
+      <div class="ex" style="background:var(--b1)">
+        <span class="lab">◆ What comes out</span>
+        <div class="grid g2" style="gap:12px">
+          <div><div class="frame"><img src="img/cover-1.jpg"></div><p class="cap"><b>Not every visitor is human</b> · iReveal</p></div>
+          <div><div class="frame"><img src="img/cover-2.jpg"></div><p class="cap"><b>Your budget trains their model</b> · Growth Brain</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">When you’re done, you’ll have</h2>
+    <p style="margin-top:6px">Every run of the workflow ends with these four things.</p>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="box"><h3 class="bh">1. The Short</h3><p>1080×1920, 30 fps, exactly 20.0 s: 16 s of story plus the official 4 s outro.</p></div>
+      <div class="box"><h3 class="bh">2. A cover image</h3><p>1080×1920 JPEG: the hook over the most telling picture.</p></div>
+      <div class="box"><h3 class="bh">3. A subtitle file</h3><p><code>subtitles_en.srt</code> for YouTube, on top of the burned-in subtitles.</p></div>
+      <div class="box"><h3 class="bh">4. A project to reuse</h3><p>Change a word, run one command, get a new version in about a minute.</p></div>
+    </div>
+    <div class="dark" style="margin-top:16px">Nothing to buy beyond Claude Code: the render tools, the voice and the music all run on your Mac. Repo: <b>github.com/SGGmilagro/icustomer-shorts</b></div>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 1 of 8</a></div>
+</section>
+
+<!-- ───────────── SHEET 2: SET UP ───────────── -->
+<section class="page" id="p2">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <div class="sheet">
+    <h2><span class="n">0</span>Set it up, once <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7B6CD9" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></h2>
+    <div class="grid" style="grid-template-columns:1fr 1.1fr 1.1fr;gap:18px;margin-top:18px">
+      <div>
+        <p class="lead" style="margin-top:0">Two installs: the tools your Mac needs, then the skill. You do this once per computer.</p>
+        <p style="margin-top:10px">A skill is a folder with a <code>SKILL.md</code> inside. It holds the steps and rules Claude follows when your request matches it, so you don’t need to type its name: say “make an iCustomer Short” and Claude picks it up.</p>
+      </div>
+      <div class="box" style="border-top:3px solid var(--c0)">
+        <span class="opt" style="background:var(--b0);color:var(--c0)">Option 1 · recommended</span>
+        <h3 class="bh">Install as a plugin</h3>
+        <p>In your terminal:</p>
+        <div class="code" style="margin-top:8px">claude plugin marketplace add SGGmilagro/icustomer-shorts</div>
+        <div class="code" style="margin-top:8px">claude plugin install icustomer-shorts@icustomer</div>
+        <p style="margin-top:8px">Updates later with <code>claude plugin update</code>.</p>
+      </div>
+      <div class="box" style="border-top:3px solid var(--c0)">
+        <span class="opt" style="background:var(--b0);color:var(--c0)">Option 2</span>
+        <h3 class="bh">Copy the folder by hand</h3>
+        <p>Clone the repo and copy the skill into your personal skills folder:</p>
+        <div class="code" style="margin-top:8px">git clone https://github.com/SGGmilagro/icustomer-shorts.git
+cp -R icustomer-shorts/plugin/skills/icustomer-shorts ~/.claude/skills/</div>
+      </div>
+    </div>
+
+    <h3>What your Mac needs first</h3>
+    <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:18px">
+      <div>
+        <p>Node 20+, ffmpeg, Python 3.11–3.13 and git. With <a href="https://brew.sh"><b>Homebrew</b></a> it’s one line:</p>
+        <div class="code" style="margin-top:8px">brew install node ffmpeg python@3.12</div>
+        <p style="margin-top:8px">git comes with Apple’s developer tools: run <code>xcode-select --install</code> if <code>git --version</code> asks for it.</p>
+      </div>
+      <div class="call c0"><div class="lab">⚠ The first Short takes longer</div><p>The first time you ask, the skill downloads the render tools, a headless browser, the voice model and the speech checker into <code>~/.icustomer-shorts</code>: about 1 GB, a few minutes. After that, every Short starts right away.</p></div>
+    </div>
+
+    <h3>Then</h3>
+    <div class="steps">
+      <div class="box"><span class="no">1</span><h3 class="bh">Install</h3><p>Option 1 or 2 above.</p></div><span class="ar">→</span>
+      <div class="box"><span class="no">2</span><h3 class="bh">Restart Claude Code</h3><p>Close it and open it again, so it sees the new skill.</p></div><span class="ar">→</span>
+      <div class="box"><span class="no">3</span><h3 class="bh">Ask for a Short</h3><p>Paste a brief (next page). Claude runs the setup by itself the first time.</p></div>
+    </div>
+    <div class="call c0" style="margin-top:16px"><div class="lab">✓ How you know it works</div><p>Claude says it’s using the <b>icustomer-shorts</b> skill, runs <code>setup.sh</code>, and the last line reads <code>✓ ready</code> and <code>LIB=…</code>. If something is missing, it tells you exactly what to install.</p></div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">Your setup checklist</h2>
+    <p style="margin-top:6px">Tick each one off. If a line fails, the error message names what’s missing.</p>
+    <table style="margin-top:14px">
+      <tr><th style="width:36px"></th><th style="width:36px">#</th><th style="width:260px">What</th><th>Command or check</th></tr>
+      <tr><td><span class="chk"></span></td><td>1</td><td><b>Homebrew</b><br>macOS package manager</td><td><div class="code">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</div></td></tr>
+      <tr><td><span class="chk"></span></td><td>2</td><td><b>Node, ffmpeg, Python</b></td><td><div class="code">brew install node ffmpeg python@3.12</div></td></tr>
+      <tr><td><span class="chk"></span></td><td>3</td><td><b>Claude Code</b><br>signed in</td><td><div class="code">claude --version</div></td></tr>
+      <tr><td><span class="chk"></span></td><td>4</td><td><b>The skill</b></td><td><div class="code">claude plugin marketplace add SGGmilagro/icustomer-shorts && claude plugin install icustomer-shorts@icustomer</div></td></tr>
+      <tr><td><span class="chk"></span></td><td>5</td><td><b>Render tools, voice, checker</b><br>Claude runs this for you the first time</td><td><div class="code">sh ~/.claude/skills/icustomer-shorts/scripts/setup.sh   <span class="c"># if you copied the folder (option 2)</span></div></td></tr>
+      <tr><td><span class="chk"></span></td><td>6</td><td><b>Optional: try it without Claude</b><br>builds a sample Short</td><td><div class="code">sh …/scripts/new_short.sh test-short ~/Desktop && sh ~/Desktop/test-short/build.sh</div></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 2 of 8</a></div>
+</section>
+
+<!-- ───────────── SHEET 3: THE BRIEF ───────────── -->
+<section class="page" id="p3">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <div class="sheet">
+    <h2><span class="n">1</span>The brief <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2966BC" stroke-width="1.8"><path d="M5 4h10l4 4v12H5z"/><path d="M8 11h8M8 15h6"/></svg></h2>
+    <p class="lead">Copy this into Claude Code and fill in the highlighted parts. That’s the only typing you do.</p>
+    <div class="prompt" style="margin-top:16px"><span class="lab">Select the text below and copy it</span>Make an iCustomer Short.
+
+STORY: <span class="f">[a short title, e.g. RENTED GROWTH]</span>
+Product: <span class="f">[iReveal, Growth Brain, …]</span>
+Hook: "<span class="f">[the first line on screen, under 6 words]</span>"
+Visual: <span class="f">[the idea in one or two sentences: what we see go wrong, what changes, what it becomes]</span>
+Voice: "<span class="f">[the voiceover, 3 sentences, about 12 seconds when read aloud]</span>"
+On screen, in order: "<span class="f">[optional: the headlines you want]</span>"
+
+Same requirements as the others. Show me a storyboard first.</div>
+
+    <h3>What each part does</h3>
+    <div class="grid g2">
+      <div class="box"><h3 class="bh">The hook</h3><p>Already on screen at frame 0, the moment someone scrolls in. Short, and a little surprising: “Not every visitor is human.”</p></div>
+      <div class="box"><h3 class="bh">The visual</h3><p>The problem in motion, then the turn. “Coins stream into a closed box labelled Their model… it stops… one ID… a loop lights up.”</p></div>
+      <div class="box"><h3 class="bh">The voice</h3><p>Treated as approved copy. Claude won’t add a claim, a number or a feature that isn’t in it. Three sentences fit; four is a squeeze.</p></div>
+      <div class="box"><h3 class="bh">“Show me a storyboard first”</h3><p>Claude stops at the storyboard and waits for your OK, so changes cost minutes instead of a full render.</p></div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">The two briefs we started from</h2>
+    <p style="margin-top:6px">Both were made from exactly this much text.</p>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="box" style="border-top:3px solid var(--c1)">
+        <span class="opt" style="background:var(--b1);color:var(--c1)">Story 1 · iReveal</span>
+        <p><b>Hook:</b> “Not every visitor is human.”</p>
+        <p><b>Voice:</b> “Not every visitor to your site is a person. AI assistants and agents can browse it, leaving no trail in your analytics. iReveal shows you who’s really there: people, companies and AI. Start free today.”</p>
+        <p><b>On screen:</b> “Not every visitor is human.” / “AI leaves no trail in your analytics.” / “People. Companies. AI.”</p>
+      </div>
+      <div class="box" style="border-top:3px solid var(--c1)">
+        <span class="opt" style="background:var(--b1);color:var(--c1)">Story 3 · Growth Brain</span>
+        <p><b>Hook:</b> “Your budget trains their model.”</p>
+        <p><b>Visual:</b> Coins stream into a closed box labelled “Their model”. It stops, the stream turns to one ID at the centre, and a loop lights up: Understand, Decide, Activate, Prove.</p>
+        <p><b>Voice:</b> “Your budget is training someone else’s model. You pay for the learning and keep none of it. Growth Brain puts your audience under one ID, so every result teaches your next decision.”</p>
+      </div>
+    </div>
+    <h3>Before you paste it, have these ready</h3>
+    <div class="grid g3">
+      <div class="box"><p><span class="chk"></span> &nbsp;<b>The skill installed</b><br>See the checklist on <a href="#p2"><b>page 2</b></a>, then restart Claude Code.</p></div>
+      <div class="box"><p><span class="chk"></span> &nbsp;<b>Approved copy</b><br>The voice script and hook as the client signed them off. Claims come only from here.</p></div>
+      <div class="box"><p><span class="chk"></span> &nbsp;<b>One visual idea</b><br>A problem you can show moving, and what it turns into. One sentence is enough.</p></div>
+    </div>
+    <div class="call c1" style="margin-top:16px"><div class="lab">ⓘ Missing something?</div><p>If the brief lacks something only you can decide (the product name, which line is the hook), Claude asks once. Everything else it decides and lists on the storyboard for you to confirm.</p></div>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 3 of 8</a></div>
+</section>
+
+<!-- ───────────── SHEET 4: THE SHAPE ───────────── -->
+<section class="page" id="p4">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <div class="sheet">
+    <h2><span class="n">2</span>The shape of every Short <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D27A3F" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></h2>
+    <p class="lead">Show the problem moving. Freeze it. Turn it into the answer. Hold the payoff. Hand over to the outro.</p>
+    <p style="margin-top:6px">Both Shorts follow this arc, which is why they feel like a series. Claude writes three candidate structures in a treatment, then picks the one that fits your idea best.</p>
+    <div class="tl" style="margin-top:20px">
+      <div style="flex:6;background:var(--b2)">Problem in motion<span>0 – 6.0 s · hook up at frame 0</span></div>
+      <div style="flex:.6;background:#1A1A1A;color:#fff;padding:0 6px">Freeze<span style="color:#aaa">0.3 s</span></div>
+      <div style="flex:1.3;background:var(--b1)">The turn<span>6.3 – 7.5</span></div>
+      <div style="flex:7.4;background:var(--b3)">Payoff, with the product named<span>7.5 – 14.9 s · visuals lock to spoken words</span></div>
+      <div style="flex:1;background:#fff">Light<span>sweep</span></div>
+      <div style="flex:4.1;background:#EDEAE3">Official outro<span>15.9 – 20.0 s</span></div>
+    </div>
+    <div class="ticks"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20 s</span></div>
+
+    <div class="grid g6" style="margin-top:22px;gap:12px">
+      <div><div class="frame"><img src="img/arc-1.jpg"></div><p class="cap"><b>Problem.</b> Coins pour into “Their model”.</p></div>
+      <div><div class="frame"><img src="img/arc-2.jpg"></div><p class="cap"><b>Freeze.</b> Everything stops. Silence.</p></div>
+      <div><div class="frame"><img src="img/arc-3.jpg"></div><p class="cap"><b>Turn.</b> Coins gather into one ID.</p></div>
+      <div><div class="frame"><img src="img/arc-4.jpg"></div><p class="cap"><b>Payoff.</b> Steps light on the voice.</p></div>
+      <div><div class="frame"><img src="img/arc-5.jpg"></div><p class="cap"><b>Light sweep</b> onto the outro’s first frame.</p></div>
+      <div><div class="frame"><img src="img/arc-6.jpg"></div><p class="cap"><b>Outro,</b> unchanged. Voice: “Start free today.”</p></div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">What Claude writes before drawing: the treatment</h2>
+    <p style="margin-top:6px">A one-page <code>TREATMENT.md</code> in the project folder. You don’t have to read it, but it’s where the decisions live.</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="box"><h3 class="bh">Three structures</h3><p>One sentence each, and the one it chose. “The stream that turns” beat “The bill” and “Two boxes”.</p></div>
+      <div class="box"><h3 class="bh">The arc and shot list</h3><p>Each beat with its time and framing: medium push, freeze, wide hold.</p></div>
+      <div class="box"><h3 class="bh">A cue map</h3><p>Tempo (100 BPM), key, and what makes each sound: coins clink, the box switches off, a note per step.</p></div>
+      <div class="box"><h3 class="bh">A type plan</h3><p>Every on-screen text, its size and how long it stays. Nothing smaller than 40 px; headlines 76 px.</p></div>
+      <div class="box"><h3 class="bh">Two sound families</h3><p>The problem sounds scattered and detuned; the product sounds in key and centred. You hear the turn.</p></div>
+      <div class="box"><h3 class="bh">One problem colour</h3><p>A second colour (gold coins) only while the problem exists. After the turn, everything is iCustomer blue.</p></div>
+    </div>
+    <div class="call c2" style="margin-top:16px"><div class="lab">✓ How you know it works</div><p>You can say the Short in one sentence: “Your budget pours into their box, it stops, and comes back to you as one ID that learns.”</p></div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">Writing a visual idea that fits</h2>
+    <p style="margin-top:6px">A good idea names something you can <b>see go wrong</b>, a moment where it <b>stops</b>, and what it <b>becomes</b>. Fill in the three columns and you have the “Visual” line of your brief.</p>
+    <table style="margin-top:14px">
+      <tr><th style="width:150px">Short</th><th>What goes wrong, moving</th><th>The freeze and turn</th><th>What it becomes</th></tr>
+      <tr><td><b>Not every visitor</b><br>iReveal</td><td>Ghost visitors drift across a site and leave no bars in the analytics.</td><td>Everything stops; a light sweep turns the dashboard into iReveal.</td><td>Three rows light up on the words “people, companies and AI”.</td></tr>
+      <tr><td><b>Rented growth</b><br>Growth Brain</td><td>Two streams of coins pour into a locked box labelled “Their model”.</td><td>The stream freezes mid-air; the box switches off.</td><td>The coins gather into one ID and a four-step loop starts to run.</td></tr>
+      <tr><td><b>Yours</b></td><td style="color:var(--ink3)">[the problem, as something moving]</td><td style="color:var(--ink3)">[the moment it stops]</td><td style="color:var(--ink3)">[the product’s answer, as a shape or a UI]</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 4 of 8</a></div>
+</section>
+
+<!-- ───────────── SHEET 5: VOICE FIRST ───────────── -->
+<section class="page" id="p5">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <div class="sheet">
+    <h2><span class="n">3</span>Voice first, then timing <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F9A6A" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></h2>
+    <p class="lead">The voice is recorded before anything is animated, because the words decide when things happen.</p>
+    <p style="margin-top:6px">The narrator is a local text-to-speech voice (Kokoro, “am_michael”: confident and plain). A speech checker listens back and stops the build if a single word is wrong.</p>
+    <div class="steps" style="margin-top:18px">
+      <div class="box"><span class="no">1</span><h3 class="bh">Write the lines</h3><p>One line per sentence in <code>tts_lines.json</code>, each with a speed of 0.95–1.15.</p></div><span class="ar">→</span>
+      <div class="box"><span class="no">2</span><h3 class="bh">Generate and listen back</h3><p>The voice is made, transcribed, and compared word by word.</p></div><span class="ar">→</span>
+      <div class="box"><span class="no">3</span><h3 class="bh">Read the lengths</h3><p>Each line’s duration and every word’s start time come back.</p></div><span class="ar">→</span>
+      <div class="box"><span class="no">4</span><h3 class="bh">Lock the picture to words</h3><p>Key moments are placed on spoken words, not guessed.</p></div>
+    </div>
+
+    <h3>Locking visuals to words: a real example</h3>
+    <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:18px">
+      <table>
+        <tr><th>Step lights</th><th>on the word</th><th>line starts</th><th>+ word at</th><th>= time</th></tr>
+        <tr><td><b>Understand</b></td><td>“every”</td><td>7.20 s</td><td>3.28 s</td><td><b>10.48 s</b></td></tr>
+        <tr><td><b>Decide</b></td><td>“result”</td><td>7.20 s</td><td>3.56 s</td><td><b>10.80 s</b></td></tr>
+        <tr><td><b>Activate</b></td><td>“teaches”</td><td>7.20 s</td><td>4.00 s</td><td><b>11.20 s</b></td></tr>
+        <tr><td><b>Prove</b></td><td>“next”</td><td>7.20 s</td><td>4.72 s</td><td><b>11.92 s</b></td></tr>
+      </table>
+      <div class="call c3"><div class="lab">ⓘ Why this matters</div><p>“…so every result teaches your next decision.” Each step lights as its word is said, so the picture and the sentence land together. If the line is re-voiced, the four times are recalculated from the new word times.</p></div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">When the voice needs fixing</h2>
+    <p style="margin-top:6px">These all came up on the first two Shorts. Claude knows them; this is so you recognise them.</p>
+    <table style="margin-top:14px">
+      <tr><th style="width:310px">What happens</th><th>What fixes it</th></tr>
+      <tr><td><b>The checker hears a homophone</b><br>“AI assistance”, “I reveal”, “i-customer”</td><td>The audio is right; the transcript just spells it differently. Claude adds the expected spelling (<code>asr</code>) and the check passes.</td></tr>
+      <tr><td><b>A product name is mispronounced</b></td><td>Respell it for the voice (“Eye-Reveal”) and keep the real spelling for the subtitles (<code>show</code>).</td></tr>
+      <tr><td><b>A line runs into the freeze</b><br>The freeze has to be silent</td><td>Speed the line up a little (up to ~1.15 still sounds natural), start it earlier, or move the freeze later. Never crowd the reading time.</td></tr>
+      <tr><td><b>Too many words for 16 seconds</b></td><td>Three sentences fit. A fourth usually means a beat gets squeezed: Claude tells you on the storyboard.</td></tr>
+      <tr><td><b>“Start free today.” isn’t in the script</b></td><td>It’s proposed as the line over the outro, because it matches the outro’s own text. You decide on the storyboard.</td></tr>
+    </table>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="box"><h3 class="bh">Line 1 · 0.25 s</h3><p>The hook, said as it’s on screen.</p></div>
+      <div class="box"><h3 class="bh">Line 2 · ~3.1 s</h3><p>The problem. Must end before the freeze at ~6 s.</p></div>
+      <div class="box"><h3 class="bh">Line 3 · after the turn · Line 4 · 17.95 s</h3><p>The product and payoff; then “Start free today.” over the outro.</p></div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="grid" style="grid-template-columns:1fr 190px;gap:24px;align-items:start">
+      <div>
+        <h2 style="font-size:30px">Subtitles come from the same words</h2>
+        <p style="margin-top:8px">Because the voice is timed word by word, the subtitles are drafted from it automatically: one phrase at a time, split at a comma when a line runs long, never more than two balanced lines. They’re burned into the picture at the bottom of the safe zone, so the Short works with the sound off.</p>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="box"><h3 class="bh">Burned in</h3><p>44 px in a dark box, clear of YouTube’s buttons. None over the outro: its own text says the CTA.</p></div>
+          <div class="box"><h3 class="bh">Also as a file</h3><p><code>subtitles_en.srt</code> with every line, for YouTube’s caption upload.</p></div>
+        </div>
+      </div>
+      <div><div class="frame"><img src="img/sub-example.jpg"></div><p class="cap">“people, companies and AI.”</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 5 of 8</a></div>
+</section>
+
+<!-- ───────────── SHEET 6: STORYBOARD ───────────── -->
+<section class="page" id="p6">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <div class="sheet">
+    <h2><span class="n">4</span>Storyboard, then your OK <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B98A12" stroke-width="1.8"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg></h2>
+    <p class="lead">Claude renders real frames from the actual code, one per shot plus the cover, and stops. Nothing final is made until you say so.</p>
+    <div class="grid" style="grid-template-columns:1.7fr 1fr;gap:22px;margin-top:16px;align-items:start">
+      <div><div class="frame" style="background:#0E0F13"><img src="img/storyboard-2.jpg"></div>
+      <p class="cap">The storyboard Claude sent for <b>“Your budget trains their model”</b>: 9 shots and the cover, each with time, framing, action and voice line.</p></div>
+      <div>
+        <h3 style="margin-top:0">What to check</h3>
+        <ul class="tight" style="list-style:none;padding:0">
+          <li><span class="chk"></span> &nbsp;The hook is readable in panel 1: that’s frame 0.</li>
+          <li><span class="chk"></span> &nbsp;The turn is obvious without sound.</li>
+          <li><span class="chk"></span> &nbsp;Every claim on screen is in the brief.</li>
+          <li><span class="chk"></span> &nbsp;Product names are spelled right.</li>
+          <li><span class="chk"></span> &nbsp;The choices Claude lists (a split headline, the outro line) are OK.</li>
+        </ul>
+        <h3>Then reply with one line</h3>
+        <div class="prompt" style="padding:12px 16px"><span class="lab">To go ahead</span>Approved, produce it</div>
+        <div class="prompt" style="padding:12px 16px;margin-top:10px;border-left-color:var(--c4)"><span class="lab">Or to change something</span>Change headline 2 to "<span class="f">[…]</span>" and make the coins slower.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">The house rules, in one place</h2>
+    <p style="margin-top:6px">The skill applies these automatically. Use them to judge a storyboard or a final.</p>
+    <div class="grid" style="grid-template-columns:200px 1fr 1fr;gap:22px;margin-top:16px;align-items:start">
+      <div><div class="safe"><div class="g"></div><div class="r"></div><span class="lbl" style="left:12%;top:13%">TEXT ZONE</span><span class="lbl" style="left:83%;top:54%;writing-mode:vertical-rl">BUTTONS</span></div><p class="cap">Text inside the green box (x 90–990, y 220–1440). Nothing essential in the red rail.</p></div>
+      <div>
+        <h3 class="bh" style="font-size:15px;margin-bottom:8px">Frame and type</h3>
+        <ul class="tight">
+          <li><b>1080×1920, 30 fps, 20.0 s:</b> 16 s story + 4 s outro, unchanged.</li>
+          <li><b>Frame 0 shows the hook.</b> No logo intro, no fade from black.</li>
+          <li><b>Inter.</b> Headlines 76 px (minimum 56). Labels and subtitles at least 40 px.</li>
+          <li><b>One thing to read at a time.</b> Headline swaps never overlap.</li>
+          <li><b>Subtitles</b> of every spoken word, burned in; it works with the sound off.</li>
+          <li><b>Watermark:</b> white iCustomer lockup, top left, 60%.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="bh" style="font-size:15px;margin-bottom:8px">Colour and sound</h3>
+        <div class="sw"><i style="background:#2966BC"></i><span><b>Brand blue</b> <code>#2966BC</code>: the only accent</span></div>
+        <div class="sw"><i style="background:#6E9FE6"></i><span><b>Lifted blue</b> <code>#6E9FE6</code>: blue text on dark</span></div>
+        <div class="sw"><i style="background:#0F1116"></i><span><b>Near-black stage</b> with a hairline grid</span></div>
+        <div class="sw"><i style="background:#D9A84E"></i><span><b>Problem colour</b>: only until the turn</span></div>
+        <ul class="tight" style="margin-top:8px">
+          <li><b>Original music</b>, ducked under the voice; <b>−14 LUFS</b> master.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 6 of 8</a></div>
+</section>
+
+<!-- ───────────── SHEET 7: PRODUCE + CHECK ───────────── -->
+<section class="page" id="p7">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <div class="sheet">
+    <h2><span class="n">5</span>Produce: one command, about a minute <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8456C9" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></h2>
+    <p class="lead">After your OK, Claude writes the score and runs <code>build.sh</code>. Every step reads the same timeline, so voice, picture, music and subtitles can’t drift apart.</p>
+    <div class="chain" style="margin-top:16px">
+      <span>Voice check</span><i>→</i><span>Timeline</span><i>→</i><span>Subtitles drafted</span><i>→</i><span>Reading-time check</span><i>→</i><span>Music + sound mix</span><i>→</i><span>Render 476 frames</span><i>→</i><span>Join the outro</span><i>→</i><span>Master to −14 LUFS</span><i>→</i><span>.srt file</span><i>→</i><span>Cover</span><i>→</i><span>Seven checks</span>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="box"><h3 class="bh">The music is made, not licensed</h3><p>Marimba, vibraphone, glockenspiel and pads are synthesised in code, in one key per Short. No rights to clear.</p></div>
+      <div class="box"><h3 class="bh">Silence is part of the score</h3><p>At the freeze every sound drops to true digital silence for 0.3 s. The first sound after it is the turn.</p></div>
+      <div class="box"><h3 class="bh">Text gets time to be read</h3><p>The build stops if any text is on screen for less time than it takes to read it (about 0.9 s + 0.09 s per letter).</p></div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2><span class="n">6</span>The seven checks <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9506C" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg></h2>
+    <p class="lead">A script checks the finished file and prints PASS or FAIL. Then Claude looks at two contact sheets, because some problems only show up when you look.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+      <table>
+        <tr><th>Check</th><th>Pass means</th></tr>
+        <tr><td><span class="pass">PASS</span> <b>Size</b></td><td>1080×1920</td></tr>
+        <tr><td><span class="pass">PASS</span> <b>Length</b></td><td>600 frames, 20.000 s</td></tr>
+        <tr><td><span class="pass">PASS</span> <b>No black frames</b></td><td>nothing drops out</td></tr>
+        <tr><td><span class="pass">PASS</span> <b>Loudness</b></td><td>−14 LUFS, YouTube’s level (±1)</td></tr>
+        <tr><td><span class="pass">PASS</span> <b>Peak</b></td><td>≤ −1 dBFS, no clipping on phones</td></tr>
+        <tr><td><span class="pass">PASS</span> <b>Freeze</b></td><td>true digital silence</td></tr>
+        <tr><td><span class="pass">PASS</span> <b>Join</b></td><td>the last story frame matches the outro’s first</td></tr>
+      </table>
+      <div><div class="frame"><img src="img/qa-safe.jpg"></div><p class="cap"><b>The safe-zone sheet.</b> Frames with the text zone (green) and YouTube’s buttons (red) drawn on. All text sits inside the green.</p></div>
+    </div>
+    <h3>If you see this, do this</h3>
+    <table>
+      <tr><th style="width:330px">You see</th><th>Ask Claude</th></tr>
+      <tr><td><b>Two headlines on screen at once</b></td><td>“Headline 1 and 2 overlap at 3 s; make the swap clean.”</td></tr>
+      <tr><td><b>Something moving under the text</b></td><td>“The coins cross the headline; route them around it.”</td></tr>
+      <tr><td><b>The ending looks like a grey fade</b></td><td>“Use the light-sweep hand-off onto the outro’s first frame.”</td></tr>
+      <tr><td><b>A visual lands late on its word</b></td><td>“Snap the rows to the word onsets again.”</td></tr>
+      <tr><td><b>Subtitles split a phrase badly</b></td><td>“Split cue 3 after ‘ID,’ and rebuild.”</td></tr>
+    </table>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">Inside a Short’s folder</h2>
+    <p style="margin-top:6px">You never have to open these, but it helps to know which file holds what when you ask for a change.</p>
+    <table style="margin-top:14px">
+      <tr><th style="width:190px">File</th><th>What it holds</th><th style="width:190px">File</th><th>What it holds</th></tr>
+      <tr><td><code>timeline.js</code></td><td>Every time in the Short. Change a beat here and everything follows.</td><td><code>tts_lines.json</code></td><td>The voice lines, speed and spellings.</td></tr>
+      <tr><td><code>film.js</code></td><td>The scenes: what’s drawn and how it moves.</td><td><code>cues.json</code></td><td>The subtitles, phrase by phrase.</td></tr>
+      <tr><td><code>mix.py</code></td><td>The music and sound effects.</td><td><code>TREATMENT.md</code></td><td>The plan: structures, arc, shots, sound, type.</td></tr>
+      <tr><td><code>build.sh</code></td><td>The one command that makes everything.</td><td><code>out/qa_*.jpg</code></td><td>The contact sheets the checks produce.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 7 of 8</a></div>
+</section>
+
+<!-- ───────────── SHEET 8: DELIVER + REPEAT ───────────── -->
+<section class="page" id="p8">
+  <div class="top">iCustomer Shorts · Hands-on guide<br>Made with Claude Code · December 2026</div>
+  <div class="sheet">
+    <h2>Deliver, fix, repeat</h2>
+    <p class="lead">Claude sends the files and a short report. Changes after that are one sentence each.</p>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="box"><h3 class="bh"><code>&lt;name&gt;.mp4</code></h3><p>The Short, ready to upload.</p></div>
+      <div class="box"><h3 class="bh"><code>cover.jpg</code></h3><p>Set as the custom thumbnail.</p></div>
+      <div class="box"><h3 class="bh"><code>subtitles_en.srt</code></h3><p>Upload under Subtitles in YouTube Studio.</p></div>
+      <div class="box"><h3 class="bh">The report</h3><p>Length, loudness, what locks to which word, the check results.</p></div>
+    </div>
+    <h3>Prompts for the usual changes</h3>
+    <div class="grid g2">
+      <div class="prompt" style="padding:12px 16px"><span class="lab">Re-voice</span>Make line 2 a little faster and re-snap the visuals.</div>
+      <div class="prompt" style="padding:12px 16px"><span class="lab">Words on screen</span>Change headline 2 to "<span class="f">[…]</span>".</div>
+      <div class="prompt" style="padding:12px 16px"><span class="lab">Subtitles</span>Add subtitles of everything being said.</div>
+      <div class="prompt" style="padding:12px 16px"><span class="lab">Hand-off</span>Copy the video and cover to my Desktop.</div>
+      <div class="prompt" style="padding:12px 16px;grid-column:span 2"><span class="lab">The next one</span>Make another iCustomer Short, same requirements, just this new idea: STORY 4: <span class="f">[…]</span> Hook: "<span class="f">[…]</span>" Visual: <span class="f">[…]</span> Voice: "<span class="f">[…]</span>"</div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2 style="font-size:30px">The whole workflow on one line</h2>
+    <div class="steps" style="margin-top:16px">
+      <div class="box k0" style="border:1.5px solid"><span class="no">0</span><h3 class="bh">Set up</h3><p>Once per Mac.</p></div><span class="ar">→</span>
+      <div class="box k1" style="border:1.5px solid"><span class="no">1</span><h3 class="bh">Brief</h3><p>Paste hook, visual, voice.</p></div><span class="ar">→</span>
+      <div class="box k2" style="border:1.5px solid"><span class="no">2</span><h3 class="bh">Treatment</h3><p>Claude picks the arc.</p></div><span class="ar">→</span>
+      <div class="box k3" style="border:1.5px solid"><span class="no">3</span><h3 class="bh">Voice</h3><p>Words set the timing.</p></div><span class="ar">→</span>
+      <div class="box k4" style="border:1.5px solid"><span class="no">4</span><h3 class="bh">Storyboard</h3><p>You approve.</p></div><span class="ar">→</span>
+      <div class="box k5" style="border:1.5px solid"><span class="no">5</span><h3 class="bh">Produce</h3><p>One build.</p></div><span class="ar">→</span>
+      <div class="box k6" style="border:1.5px solid"><span class="no">6</span><h3 class="bh">Deliver</h3><p>Checked files.</p></div>
+    </div>
+    <h3>Where everything lives</h3>
+    <table>
+      <tr><th style="width:260px">What</th><th>Where</th></tr>
+      <tr><td><b>The skill</b></td><td><a href="https://github.com/SGGmilagro/icustomer-shorts"><b>github.com/SGGmilagro/icustomer-shorts</b></a></td></tr>
+      <tr><td><b>The rules, with reasons</b></td><td><code>references/spec.md</code> in the skill</td></tr>
+      <tr><td><b>Every command</b></td><td><code>references/workflow.md</code></td></tr>
+      <tr><td><b>Known problems and fixes</b></td><td><code>references/pitfalls.md</code></td></tr>
+      <tr><td><b>The two finished Shorts, as code</b></td><td><code>examples/not-every-visitor/</code>, <code>examples/rented-growth/</code></td></tr>
+      <tr><td><b>Render tools</b> (open source, free)</td><td><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> by Lemomo, downloaded by the setup</td></tr>
+    </table>
+  </div>
+
+  <div class="sheet">
+    <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:24px;align-items:center">
+      <div>
+        <p>Three things that make the difference, if you remember nothing else:</p>
+        <ul class="tight" style="margin-top:8px">
+          <li><b>Voice before picture.</b> The words decide the timing.</li>
+          <li><b>Storyboard before production.</b> Changes cost minutes, not renders.</li>
+          <li><b>Look at the frames.</b> The checks catch numbers; your eyes catch overlaps.</li>
+        </ul>
+      </div>
+      <div class="dark">Built on the workflow used for the first two iCustomer Shorts, December 2026. The skill version described here is 1.0.0; if a command differs, the repo’s README is right.</div>
+    </div>
+  </div>
+  <div class="foot"><span>iCustomer Shorts · How to make a Short with Claude</span><a href="#p1">Contents · Sheet 8 of 8</a></div>
+</section>
+</body></html>

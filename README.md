@@ -15,6 +15,8 @@ Voice: "<the voiceover script>"
 
 Claude writes a treatment, records the voice, builds the scenes and sends you a storyboard. Once you approve it, it produces the video, `cover.jpg` and `subtitles_en.srt`.
 
+**New to this?** Read the 8-page hands-on guide first: [guide/iCustomer-Shorts-Guide.pdf](guide/iCustomer-Shorts-Guide.pdf). It covers setup, the brief, the shape of every Short, voice and timing, the storyboard, production checks and delivery. Its source is `guide/guide.html`.
+
 ## Install
 
 **As a plugin** (recommended; updates with `claude plugin update`):

@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "/Users/reginagarfiasgarciatorres/founders/icustomer-shorts/guide/guide.html"
+        ],
+        "createdAt": "2026-12-16T19:13:36.865Z",
+        "reason": "intentional: the user asked for a guide like their reference PDF, which uses cream paper, coloured side bars on callouts and coloured top borders on cards"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "/Users/reginagarfiasgarciatorres/founders/icustomer-shorts/guide/guide.html"
+        ],
+        "createdAt": "2026-12-16T19:13:36.878Z",
+        "reason": "intentional: the user asked for a guide like their reference PDF, which uses cream paper, coloured side bars on callouts and coloured top borders on cards"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "/Users/reginagarfiasgarciatorres/founders/icustomer-shorts/guide/guide.html"
+        ],
+        "createdAt": "2026-12-16T19:13:36.889Z",
+        "reason": "intentional: the user asked for a guide like their reference PDF, which uses cream paper, coloured side bars on callouts and coloured top borders on cards"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "/Users/reginagarfiasgarciatorres/founders/icustomer-shorts/guide/guide.html"
+        ],
+        "createdAt": "2026-12-16T19:13:36.899Z",
+        "reason": "false positive: the timeline bar centres its labels vertically in a 66px row, and the safe-zone diagram positions its boxes absolutely on purpose"
+      }
+    ]
+  }
+}
