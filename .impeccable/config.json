@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T18:44:45.312Z",
+        "reason": "house style: the Dark Tech Keynote style guide specifies Inter, and both delivered iCustomer Shorts use it; the skill must match them"
+      }
+    ]
+  }
+}

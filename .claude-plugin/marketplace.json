@@ -1,0 +1,12 @@
+{
+  "name": "icustomer",
+  "owner": { "name": "iCustomer" },
+  "metadata": { "description": "iCustomer team skills." },
+  "plugins": [
+    {
+      "name": "icustomer-shorts",
+      "source": "./plugin",
+      "description": "Make 20-second iCustomer YouTube Shorts in the house dark-keynote style: storyboard first, then voice, score, subtitles, outro and cover."
+    }
+  ]
+}

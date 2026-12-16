@@ -1,0 +1,8 @@
+{"title": "Template Short · storyboard",
+ "panels": [
+  {"still": "stills/t_0.jpg", "n": "1", "time": "0–3.2 s", "framing": "Medium · slow push", "what": "Frame 0 already shows the hook. Scattered dots drift in the card (problem colour).", "vo": "VO: \"This is the iCustomer Shorts template.\""},
+  {"still": "stills/t_6.1.jpg", "n": "2", "time": "6.0–6.3 s", "framing": "Freeze", "what": "Everything stops. Digital silence.", "vo": "(silence)"},
+  {"still": "stills/t_10.jpg", "n": "3", "time": "6.3–14.9 s", "framing": "Medium · pull back", "what": "Dots turn blue and snap into three rows.", "vo": "VO: \"Every scene, sound and caption follows one timeline.\""},
+  {"still": "stills/t_15.2.jpg", "n": "4", "time": "14.9–15.87 s", "framing": "Light sweep", "what": "Lands exactly on the outro's first frame.", "vo": ""},
+  {"still": "outro", "n": "5", "time": "15.87–20.0 s", "framing": "Supplied outro, unchanged", "what": "Voice and music keep running.", "vo": "VO: \"Start free today.\""}
+ ]}

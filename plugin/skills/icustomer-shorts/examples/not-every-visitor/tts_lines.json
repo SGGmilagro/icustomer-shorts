@@ -1,0 +1,28 @@
+[
+ {
+  "id": "l1",
+  "text": "Not every visitor to your site is a person.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "l2",
+  "text": "AI assistants and agents can browse it, leaving no trail in your analytics.",
+  "voice": "am_michael",
+  "speed": 1.13,
+  "asr": "AI assistance and agents can browse it, leaving no trail in your analytics."
+ },
+ {
+  "id": "l3",
+  "text": "Eye-Reveal shows you who's really there: people, companies, and AI.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "asr": "I reveal shows you who's really there, people, companies, and AI."
+ },
+ {
+  "id": "l4",
+  "text": "Start free today.",
+  "voice": "am_michael",
+  "speed": 0.96
+ }
+]
