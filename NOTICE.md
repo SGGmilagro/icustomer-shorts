@@ -8,4 +8,4 @@
 - **Inter** (Rasmus Andersson) and **JetBrains Mono**: SIL Open Font License 1.1, licence texts in `assets/fonts/`.
 - **Kokoro** voice model (Apache 2.0) and **faster-whisper** (MIT): installed by the library's setup.
 - **iCustomer logos and outro** in `assets/brand/` and `assets/outro/`: iCustomer's own brand material, for iCustomer work only.
-  Keep this repository private.
+  Not licensed for other use.

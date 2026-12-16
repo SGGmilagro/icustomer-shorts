@@ -20,14 +20,14 @@ Claude writes a treatment, records the voice, builds the scenes and sends you a 
 **As a plugin** (recommended; updates with `claude plugin update`):
 
 ```sh
-claude plugin marketplace add <github-org>/icustomer-shorts
+claude plugin marketplace add SGGmilagro/icustomer-shorts
 claude plugin install icustomer-shorts@icustomer
 ```
 
 **Or copy the skill folder** into your personal skills:
 
 ```sh
-git clone https://github.com/<github-org>/icustomer-shorts.git
+git clone https://github.com/SGGmilagro/icustomer-shorts.git
 cp -R icustomer-shorts/plugin/skills/icustomer-shorts ~/.claude/skills/
 ```
 
@@ -70,4 +70,4 @@ sh ~/Desktop/test-short/build.sh
 - **Brand values** (colours, safe zone, headline size, watermark, hand-off): `template/brand.js`, plus the matching lines in `references/spec.md`.
 - **Outro:** replace `assets/outro/outro.mp4` and regenerate `outro-handoff.png` and `outro-final-frame.png` from its first and last frames. If its length changes, update `OUTRO_FRAMES` in `template/timeline.js`.
 
-Third-party notices: [NOTICE.md](NOTICE.md). The logos and outro are iCustomer brand material, so keep this repository **private**.
+Third-party notices: [NOTICE.md](NOTICE.md). The logos and outro are iCustomer brand material: use them for iCustomer work only.
