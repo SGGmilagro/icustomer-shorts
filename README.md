@@ -17,6 +17,8 @@ Claude writes a treatment, records the voice, builds the scenes and sends you a 
 
 **New to this?** Read the 8-page hands-on guide first: [guide/iCustomer-Shorts-Guide.pdf](guide/iCustomer-Shorts-Guide.pdf). It covers setup, the brief, the shape of every Short, voice and timing, the storyboard, production checks and delivery. Its source is `guide/guide.html`.
 
+**Tip: Make sure to use Opus 5.5 on high (Fable works better)
+
 ## Install
 
 **As a plugin** (recommended; updates with `claude plugin update`):
